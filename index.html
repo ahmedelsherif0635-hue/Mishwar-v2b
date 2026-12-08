@@ -1245,7 +1245,7 @@
         transform: translate(calc(var(--mx, 0) * 50px), calc(var(--my, 0) * -70px));
       }
       .bgfx i {
-        animation: blobDrift 14s ease-in-out infinite alternate;
+        animation: none;
       }
       .bgfx i:nth-child(2) {
         animation-duration: 17s;
@@ -1260,8 +1260,7 @@
         }
       }
       .header {
-        background: rgba(255, 255, 255, 0.82);
-        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.97);
       }
       .header-link a {
         color: var(--t2);
@@ -2008,7 +2007,7 @@
         left: 8%;
         bottom: -100px;
         opacity: 0.5;
-        animation: blobDrift 15s ease-in-out infinite alternate-reverse;
+        animation: none;
       }
       .bgfx i:nth-child(5) {
         width: 260px;
@@ -2017,7 +2016,7 @@
         right: 12%;
         top: -80px;
         opacity: 0.5;
-        animation: blobDrift 19s ease-in-out infinite alternate;
+        animation: none;
       }
       .bgfx i:nth-child(1) {
         animation-duration: 11s;
@@ -11425,7 +11424,8 @@
           position: static;
           left: auto;
           height: auto;
-          min-height: 40px;
+          min-height: 32px;
+          align-self: center;
           border: none;
           border-radius: 0;
           background: linear-gradient(135deg, #0fb5a6, #0a8f86);
