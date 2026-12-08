@@ -11628,6 +11628,220 @@
           font-weight: 700;
         }
       }
+
+      /* v29: desktop gets the same app bar as the phone, search moves into the hero */
+      @media (min-width: 901px) {
+        .header {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 10px 24px;
+          position: relative;
+        }
+        .header > .logo {
+          order: 0;
+          flex: 0 0 auto;
+          width: auto;
+          height: 55px;
+          display: block;
+        }
+        .header .hbox {
+          display: none !important;
+        }
+        .header-link {
+          display: none !important;
+        }
+        #cartlink {
+          order: 2;
+          margin-inline-start: auto;
+          position: relative;
+          flex: 0 0 auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 46px;
+          height: 46px;
+          padding: 0;
+          border-radius: 50%;
+          border: 1.5px solid #bfe9e4;
+          background: #e3faf6;
+          color: #0a8f86;
+          font-size: 0;
+          line-height: 0;
+        }
+        #cartlink::before {
+          content: "";
+          width: 22px;
+          height: 22px;
+          background: currentColor;
+          -webkit-mask: var(--mw-cart) center / 22px 22px no-repeat;
+          mask: var(--mw-cart) center / 22px 22px no-repeat;
+        }
+        #cartlink .cart-badge {
+          position: absolute;
+          top: -4px;
+          inset-inline-end: -4px;
+          margin: 0;
+          min-width: 18px;
+          height: 18px;
+          line-height: 18px;
+          font-size: 11px;
+          padding: 0 3px;
+          box-sizing: border-box;
+        }
+        .mwbtn {
+          order: 3;
+          flex: 0 0 auto;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 46px;
+          height: 46px;
+          padding: 0;
+          border: 1.5px solid #0fb5a6;
+          border-radius: 50%;
+          background: #fff;
+          color: #0a8f86;
+          cursor: pointer;
+        }
+        .mwbtn::before {
+          content: "";
+          width: 20px;
+          height: 20px;
+          background: currentColor;
+          -webkit-mask: var(--mw-bars) center / 20px 20px no-repeat;
+          mask: var(--mw-bars) center / 20px 20px no-repeat;
+        }
+        .mwbtn.mwx::before {
+          -webkit-mask-image: var(--mw-x);
+          mask-image: var(--mw-x);
+        }
+        .mwbtn:focus-visible {
+          outline: 2px solid #f28c1e;
+          outline-offset: 2px;
+        }
+        .header.mwopen .header-link {
+          display: flex !important;
+          position: absolute;
+          top: calc(100% + 10px);
+          inset-inline-end: 24px;
+          width: 320px;
+          flex-direction: column;
+          align-items: stretch;
+          background: #fff;
+          border: 1px solid rgba(10, 143, 134, 0.14);
+          border-radius: 18px;
+          box-shadow: 0 18px 44px rgba(10, 143, 134, 0.18);
+          padding: 8px;
+          z-index: 60;
+        }
+        .header.mwopen .header-link > a:not(#cartlink),
+        .header.mwopen #signbtn,
+        .header.mwopen #userchip,
+        .header.mwopen #langbtn {
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+          min-height: 46px;
+          padding: 0 12px;
+          border-bottom: 1px solid rgba(10, 143, 134, 0.12);
+          color: #06655f;
+          font-size: 15px;
+          font-weight: 600;
+          text-decoration: none;
+          background: none;
+        }
+        .header.mwopen .header-link > a:not(#cartlink):last-of-type {
+          border-bottom: 0;
+        }
+        .header.mwopen #signbtn {
+          justify-content: center;
+          min-height: 44px;
+          margin: 8px 4px 4px;
+          border-radius: 14px;
+          color: #fff;
+          font-weight: 700;
+          background: linear-gradient(135deg, #0fb5a6, #0a8f86) !important;
+        }
+        .header.mwopen #userchip {
+          border-bottom: 0;
+          color: #0a8f86;
+        }
+        .header.mwopen #userchip a {
+          padding: 0;
+          color: #0a8f86;
+          font-weight: 700;
+        }
+        .header.mwopen #langbtn {
+          justify-content: center;
+          min-height: 42px;
+          margin: 4px 0 0;
+          border: 1.5px solid #f28c1e;
+          border-radius: 14px;
+          color: #c26a0a;
+          font-weight: 700;
+        }
+        /* hero search takes the phone treatment on desktop too */
+        .landing-page-search {
+          display: flex;
+          align-items: stretch;
+          gap: 0;
+          height: 46px;
+          box-sizing: border-box;
+          max-width: 460px;
+          border: 2px solid #0fb5a6;
+          border-radius: 12px;
+          overflow: hidden;
+          background: #fff;
+        }
+        .landing-page-search #hcat2 {
+          display: block;
+          flex: 0 0 auto;
+          border: none;
+          background: #e3faf6;
+          color: #06655f;
+          font-size: 14px;
+          padding: 0 10px;
+          outline: none;
+          max-width: 140px;
+          cursor: pointer;
+        }
+        .landing-page-search input {
+          flex: 1 1 auto;
+          min-width: 0;
+          height: 100%;
+          border: none;
+          border-radius: 0;
+          padding: 0 12px;
+          font-size: 15px;
+          background: transparent;
+          box-shadow: none;
+        }
+        .landing-page-search input:focus {
+          box-shadow: none;
+        }
+        .landing-page-search .mw-ico {
+          display: inline;
+          font-size: 15px;
+          line-height: 1;
+        }
+        .landing-page-search .mw-word {
+          display: none;
+        }
+        .landing-page-search button {
+          position: static;
+          left: auto;
+          right: auto;
+          height: 100%;
+          border: none;
+          border-radius: 0;
+          background: linear-gradient(135deg, #0fb5a6, #0a8f86);
+          color: #fff;
+          padding: 0 18px;
+          font-size: 15px;
+          cursor: pointer;
+        }
+      }
     </style>
     <script id="mw-appbar-js">
       (function () {
@@ -11639,6 +11853,8 @@
         btn.setAttribute("aria-label", "Menu");
         btn.setAttribute("aria-expanded", "false");
         hdr.appendChild(btn);
+        var cart = document.getElementById("cartlink");
+        if (cart && cart.parentNode !== hdr) hdr.insertBefore(cart, btn);
         function setOpen(on) {
           hdr.classList.toggle("mwopen", !!on);
           btn.classList.toggle("mwx", !!on);
