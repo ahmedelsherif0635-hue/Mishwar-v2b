@@ -6600,11 +6600,16 @@
           var p = document.querySelector(".person-box");
           if (p && !p.querySelector(".rider-hint") && !p.dataset.h) {
             p.dataset.h = 1;
+            clearInterval(hintT);
+            hintT = 0;
             p.style.position = getComputedStyle(p).position;
             p.insertAdjacentHTML("beforeend", '<div class="rider-hint">Tap me! 🛵</div>');
           }
         }
-        setInterval(addHint, 800);
+        var hintT = setInterval(addHint, 800);
+        window.addEventListener("hashchange", function () {
+          if (!hintT) hintT = setInterval(addHint, 800);
+        });
       })();
 
       /* ================= v16: DISTRICTS (auto location, area bar, per-district sections) ================= */
@@ -7197,7 +7202,10 @@
               );
             }
             t();
-            var i = setInterval(t, 1000);
+            var i = setInterval(function () {
+              if (document.hidden) return;
+              t();
+            }, 1000);
             return function () {
               clearInterval(i);
             };
@@ -7224,7 +7232,10 @@
               });
             }
             t();
-            var i = setInterval(t, 1000);
+            var i = setInterval(function () {
+              if (document.hidden) return;
+              t();
+            }, 1000);
             return function () {
               clearInterval(i);
             };
@@ -8510,6 +8521,7 @@
             lastMy = os;
             if (!window.__mwDisp)
               window.__mwDisp = setInterval(function () {
+                if (document.hidden) return;
                 if (ME && location.hash === "#/orders")
                   (lastMy || []).forEach(function (o) {
                     if (o.status === "waiting" && o.customerId === ME.uid) B.redispatch(o);
@@ -8836,6 +8848,7 @@
           if (ME.approved && ME.online) geoTag();
           if (!window.__mwRD)
             window.__mwRD = setInterval(function () {
+              if (document.hidden) return;
               if (
                 ME &&
                 ME.role === "rider" &&
@@ -9014,6 +9027,7 @@
           });
         }
         setInterval(function () {
+          if (document.hidden) return;
           if (!lastRidState || !$("ridList")) return;
           lastRidState.offers.forEach(function (o) {
             var el = document.getElementById("cd_" + o.id);
@@ -11321,6 +11335,7 @@
           requestAnimationFrame(function () {
             pend = false;
             ensureBtn();
+            if (lang === "en") return;
             apply();
           });
         }
