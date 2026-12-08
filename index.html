@@ -8911,6 +8911,48 @@
         function okPic(u) {
           return typeof u === "string" && /^data:image\/jpeg;base64,[A-Za-z0-9+\/=]+$/.test(u);
         }
+        function normPhone(p) {
+          var d = String(p || "").replace(/\D/g, "");
+          if (d.indexOf("0020") === 0) d = d.slice(2);
+          if (d.indexOf("20") === 0 && d.length === 12) d = "0" + d.slice(2);
+          if (d.length === 10 && d.charAt(0) === "1") d = "0" + d;
+          return d;
+        }
+        function riderScore(x) {
+          var n = 0,
+            k;
+          for (k in x) {
+            if (k === "id") continue;
+            var v = x[k];
+            if (v === null || v === undefined || v === "" || v === false) continue;
+            n++;
+          }
+          return n;
+        }
+        function dedupeRiders(list) {
+          var byPhone = {},
+            out = [];
+          list.forEach(function (x) {
+            if (x.rejected) return;
+            var k = normPhone(x.phone) || "id:" + x.id;
+            var cur = byPhone[k];
+            if (!cur) {
+              byPhone[k] = x;
+              out.push(x);
+              return;
+            }
+            var better =
+              (!cur.approved && x.approved) ||
+              (!!cur.approved === !!x.approved &&
+                (riderScore(x) > riderScore(cur) ||
+                  (riderScore(x) === riderScore(cur) && String(x.id) < String(cur.id))));
+            if (better) {
+              byPhone[k] = x;
+              out[out.indexOf(cur)] = x;
+            }
+          });
+          return out;
+        }
         function loadAdmRiders() {
           var el = $("admRiders");
           if (!el) return;
@@ -8923,13 +8965,13 @@
               r[1].docs.forEach(function (d) {
                 pv[d.id] = d.data();
               });
-              var rows = r[0].docs
-                .map(function (d) {
+              var rows = dedupeRiders(
+                r[0].docs.map(function (d) {
                   return Object.assign({ id: d.id }, d.data());
                 })
-                .sort(function (a, b) {
-                  return (a.approved ? 1 : 0) - (b.approved ? 1 : 0);
-                });
+              ).sort(function (a, b) {
+                return (a.approved ? 1 : 0) - (b.approved ? 1 : 0);
+              });
               el.innerHTML = rows.length
                 ? rows
                     .map(function (x) {
