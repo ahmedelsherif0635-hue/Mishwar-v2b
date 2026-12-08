@@ -7981,18 +7981,17 @@
           }
           if (ME) {
             b.textContent = "SIGN OUT";
+            var nm = " · " + ME.name.split(" ")[0];
             chip.innerHTML =
-              '<a href="#/' +
-              (ME.role === "rider" ? "rider" : "orders") +
-              '">' +
-              (ME.role === "rider" ? "Rider Panel" : "My Orders") +
-              "</a>" +
-              (ME.role === "rider" && badgeN
-                ? '<span class="ridbadge" id="ridbadge">' + badgeN + "</span>"
-                : "") +
-              (isAdmin() ? ' · <a href="#/admin">Admin</a>' : "") +
-              " · " +
-              ME.name.split(" ")[0];
+              ME.role === "rider"
+                ? '<a class="ridchip" href="#/rider">Rider Panel' +
+                  (badgeN ? '<span class="ridbadge" id="ridbadge">' + badgeN + "</span>" : "") +
+                  nm +
+                  "</a>" +
+                  (isAdmin() ? '<a href="#/admin"> · Admin</a>' : "")
+                : '<a href="#/orders">My Orders</a>' +
+                  (isAdmin() ? ' · <a href="#/admin">Admin</a>' : "") +
+                  nm;
           } else {
             b.textContent = "SIGN IN";
             chip.innerHTML = '<a href="#" id="ridlink">Rider? Join</a>';
@@ -11698,6 +11697,15 @@
           color: #0a8f86;
           font-weight: 700;
         }
+        .header.mwopen #userchip a.ridchip {
+          display: flex;
+          align-items: center;
+          align-self: stretch;
+          flex: 1 1 auto;
+          min-height: 46px;
+          margin: 0 -6px;
+          padding: 0 6px;
+        }
         .header.mwopen #langbtn {
           justify-content: center;
           min-height: 42px;
@@ -11851,6 +11859,15 @@
           padding: 0;
           color: #0a8f86;
           font-weight: 700;
+        }
+        .header.mwopen #userchip a.ridchip {
+          display: flex;
+          align-items: center;
+          align-self: stretch;
+          flex: 1 1 auto;
+          min-height: 46px;
+          margin: 0 -6px;
+          padding: 0 6px;
         }
         .header.mwopen #langbtn {
           justify-content: center;
