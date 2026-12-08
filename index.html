@@ -11736,6 +11736,12 @@
             },
           ],
           [
+            /^Rider Panel · (.+)$/,
+            function (m) {
+              return "لوحة المندوب · " + m[1];
+            },
+          ],
+          [
             /^Could not load riders: (.+)$/,
             function (m) {
               return "معرفناش نحمّل المناديب: " + m[1];
