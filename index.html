@@ -9059,12 +9059,25 @@
               return;
             }
             a.disabled = true;
+            var accOrd =
+              lastRidState &&
+              lastRidState.offers.filter(function (x) {
+                return x.id === aid;
+              })[0];
             B.accept(aid, fee)
               .then(function () {
                 geoTag(aid);
-                toast2(
-                  inp ? "Price sent. Waiting for the customer." : "Order accepted. Go to the shop.",
-                );
+                var sn0 = !inp && accOrd ? shopsOf(accOrd)[0] : "";
+                if (!sn0) {
+                  toast2(
+                    inp ? "Price sent. Waiting for the customer." : "Order accepted. Go to the shop.",
+                  );
+                  return;
+                }
+                toast2("تم قبول الطلب. هيفتح واتساب — اختار المحل من جهات الاتصال وابعت الرسالة.");
+                setTimeout(function () {
+                  location.href = waLink(accOrd, sn0);
+                }, 1600);
               })
               .catch(function () {
                 toast2("Order already taken");
