@@ -3326,12 +3326,15 @@
           text-align: center;
         }
       }
+      /* v28: the Arabic hero reads right-aligned at every width, phones included */
+      html[dir="rtl"] .landing-page {
+        text-align: right;
+      }
       /* v22: Arabic (RTL) mirrors the English hero */
       @media (min-width: 901px) {
         html[dir="rtl"] .landing-page {
           padding-left: 0;
           padding-right: 300px;
-          text-align: right;
         }
         html[dir="rtl"] .landing-page-search {
           position: relative;
@@ -11383,6 +11386,8 @@
           display: flex;
           align-items: stretch;
           gap: 0;
+          height: 36px;
+          box-sizing: border-box;
           border: 2px solid #0fb5a6;
           border-radius: 10px;
           overflow: hidden;
@@ -11403,11 +11408,10 @@
         .landing-page-search input {
           flex: 1 1 auto;
           min-width: 0;
-          height: auto;
-          min-height: 40px;
+          height: 100%;
           border: none;
           border-radius: 0;
-          padding: 6px 10px;
+          padding: 0 10px;
           font-size: 14px;
           background: transparent;
           box-shadow: none;
@@ -11417,6 +11421,8 @@
         }
         .landing-page-search .mw-ico {
           display: inline;
+          font-size: 13px;
+          line-height: 1;
         }
         .landing-page-search .mw-word {
           display: none;
@@ -11424,15 +11430,13 @@
         .landing-page-search button {
           position: static;
           left: auto;
-          height: auto;
-          min-height: 32px;
-          align-self: center;
+          height: 100%;
           border: none;
           border-radius: 0;
           background: linear-gradient(135deg, #0fb5a6, #0a8f86);
           color: #fff;
           padding: 0 14px;
-          font-size: 16px;
+          font-size: 14px;
           cursor: pointer;
         }
       }
