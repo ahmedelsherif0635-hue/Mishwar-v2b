@@ -4659,6 +4659,18 @@
           placeholder="Password (6+ characters)"
           autocomplete="current-password"
         />
+        <a
+          href="#"
+          id="aForgot"
+          style="
+            display: inline-block;
+            margin: 2px 0 6px;
+            font-size: 12.5px;
+            color: #0e8f8a;
+            text-decoration: underline;
+          "
+          >Forgot your password?</a
+        >
         <div class="err" id="aErr"></div>
         <button class="go" id="aGo">Sign in</button>
       </div>
@@ -7950,7 +7962,41 @@
           $("roleSeg").style.display = m === "up" ? "flex" : "none";
           $("authT").textContent = m === "in" ? "Sign in" : "Create your account";
           $("aGo").textContent = m === "in" ? "Sign in" : "Sign up";
+          $("aForgot").style.display = m === "in" ? "inline-block" : "none";
           $("aErr").textContent = "";
+        }
+        function forgotPass() {
+          var em = ($("aMail").value || "").trim(),
+            err = $("aErr"),
+            ar = (function () {
+              try {
+                return localStorage.getItem("mw_lang") === "ar";
+              } catch (e) {
+                return false;
+              }
+            })();
+          if (!em) {
+            err.textContent = ar ? "اكتب إيميلك الأول." : "Type your email first.";
+            return;
+          }
+          var go = $("aGo");
+          go.disabled = true;
+          firebase
+            .auth()
+            .sendPasswordResetEmail(em)
+            .then(function () {
+              err.textContent = ar
+                ? "بعتنا لينك تعيين كلمة مرور جديدة على " + em + ". بص في الإيميل والسبام."
+                : "Reset link sent to " + em + ". Check your inbox and spam.";
+            })
+            .catch(function (x) {
+              var m = (x && x.message) || "";
+              m = m.replace("Firebase: ", "").replace(/\(auth\/[^)]*\)\.?/, "").trim();
+              err.textContent = m || (ar ? "معرفناش نبعت اللينك. جرب تاني." : "Could not send the reset link.");
+            })
+            .then(function () {
+              go.disabled = false;
+            });
         }
         function setRole(r) {
           role = r;
@@ -10473,6 +10519,10 @@
             setRole("rider");
           };
           $("aGo").onclick = submitAuth;
+          $("aForgot").onclick = function (e) {
+            e.preventDefault();
+            forgotPass();
+          };
           $("dGo").onclick = place;
           $("dAddr").oninput = function () {
             quoteMode();
@@ -10712,6 +10762,7 @@
           "← Back to Home": "← العودة للرئيسية",
           "Tap me! 🛵": "اضغط هنا! 🛵",
           "Sign in": "تسجيل الدخول",
+          "Forgot your password?": "نسيت كلمة المرور؟",
           "Sign up": "إنشاء حساب",
           "Create your account": "أنشئ حسابك",
           Customer: "عميل",
