@@ -4670,12 +4670,12 @@
         <h3>Delivery details</h3>
         <input id="dAddr" placeholder="Type a place, e.g. Abu Humus" />
         <div class="seg">
-          <button type="button" id="dText">Address only: rider quotes</button
-          ><button type="button" id="dPin">Map: price per km</button>
+          <button type="button" id="dText">Write your address — riders set the price</button
+          ><button type="button" id="dPin">Pin your location on the map — price per km</button>
         </div>
-        <div class="seg">
-          <button type="button" id="dLoc">Use my location</button
-          ><button type="button" id="dFind">Find on map</button>
+        <div class="seg" id="dPinHelp" style="display: none">
+          <button type="button" id="dLoc" style="font-size: 12px; padding: 6px 10px">Use my location</button
+          ><button type="button" id="dFind" style="font-size: 12px; padding: 6px 10px">Find on map</button>
         </div>
         <div class="mwmap" id="dMap"></div>
         <small class="hint">Drag the pin to your exact door.</small>
@@ -9860,6 +9860,7 @@
           CK.mode = "quote";
           $("dText").setAttribute("aria-pressed", "true");
           $("dPin").setAttribute("aria-pressed", "false");
+          $("dPinHelp").style.display = "none";
           CK.seq++;
           CK.fare = null;
           CK.lat = CK.lng = null;
@@ -9906,6 +9907,7 @@
           CK.mode = "distance";
           $("dText").setAttribute("aria-pressed", "false");
           $("dPin").setAttribute("aria-pressed", "true");
+          $("dPinHelp").style.display = "";
           CK.lat = lat;
           CK.lng = lng;
           CK.mk.setLatLng([lat, lng]);
@@ -10645,6 +10647,8 @@
           "Price sent. Waiting for the customer.": "تم إرسال السعر. مستني موافقة العميل.",
           "Delivery price pending": "سعر التوصيل لسه متحددش",
           "Address only: rider quotes": "عنوان بس: المندوب يحدد السعر",
+          "Write your address — riders set the price": "اكتب عنوانك — والمناديب يحددوا السعر",
+          "Pin your location on the map — price per km": "حدد مكانك على الخريطة — والسعر بالكيلومتر",
           "Map: price per km": "خريطة: السعر بالكيلومتر",
           "App fee: 15 EGP · Delivery price pending. The rider will quote; you accept or reject before delivery.":
             "رسوم التطبيق: 15 جنيه · سعر التوصيل لسه متحددش. المندوب يعرض السعر وإنت تقبل أو ترفض قبل التوصيل.",
