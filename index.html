@@ -11045,6 +11045,79 @@
             "تم تأكيد الطلب! المندوب هيحدد سعر التوصيل وانت توافق عليه.",
           Detected: "تم التحديد",
           Change: "تغيير",
+          "Full name": "الاسم بالكامل",
+          "Phone number": "رقم الموبايل",
+          "Email": "البريد الإلكتروني",
+          "Password (6+ characters)": "كلمة المرور (٦ حروف أو أكتر)",
+          "Vehicle (e.g. Motorbike)": "المركبة (مثلاً موتوسيكل)",
+          "National ID number": "رقم البطاقة",
+          "Type your national ID number": "اكتب رقم البطاقة",
+          "ID photos": "صور البطاقة",
+          "Contact phone (the rider will call this number)": "رقم للتواصل (المندوب هيكلمك عليه)",
+          "Delivery address": "عنوان التوصيل",
+          "Type a place, e.g. Abu Humus": "اكتب مكانك، مثلاً أبو حمص",
+          "Search...": "دور...",
+          "Search Mishwar": "دور في مشوار",
+          "Start typing...": "ابدأ تكتب...",
+          "Search unavailable": "البحث مش متاح دلوقتي",
+          "Search a shop or a dish, e.g. pizza, burger, latte, بيتزا...": "دور على محل أو أكلة، مثلاً بيتزا، برجر، لاتيه...",
+          "Category": "التصنيف",
+          "Menu": "المنيو",
+          "Finding your location...": "بندور على موقعك...",
+          "Map could not load": "الخريطة مفتحتش",
+          "You are offline.": "إنت أوفلاين.",
+          "You are outside our delivery areas. Please choose one.": "إنت برا مناطق التوصيل. اختار منطقة.",
+          "Could not get your location. Choose your area below.": "معرفناش نجيب موقعك. اختار منطقتك من تحت.",
+          "Location is not available on this device. Choose your area.": "الموقع مش متاح على الجهاز ده. اختار منطقتك.",
+          "Enter a price": "اكتب السعر",
+          "Not enough wallet balance": "رصيد المحفظة مش كفاية",
+          "Not enough wallet balance.": "رصيد المحفظة مش كفاية.",
+          "Online payment is not connected yet.": "الدفع أونلاين لسه مش متوصل.",
+          "Not your order": "الطلب ده مش بتاعك",
+          "New order available": "فيه طلب جديد",
+          "Rider approval required": "محتاج موافقة على حساب المندوب",
+          "Quote changed. Refresh orders.": "السعر اتغير. حدّث الطلبات.",
+          "COLLECT": "استلم",
+          "Taken": "متحجز",
+          "not sent": "لسه ما اتبعتش",
+          "your rider": "المندوب بتاعك",
+          "Account already exists. Sign in to finish your rider documents.": "الحساب موجود بالفعل. سجل دخول تكمل بيانات المندوب.",
+          "Could not load Firebase (check internet).": "معرفناش نحمّل فايربيز (اتأكد من النت).",
+          "Messages are not available right now.": "الرسائل مش متاحة دلوقتي.",
+          "Photo updated": "الصورة اتحدثت",
+          "Photo is too large. Choose a smaller photo.": "الصورة كبيرة. اختار صورة أصغر.",
+          "Could not read the photo.": "معرفناش نقرا الصورة.",
+          "Could not update the photo": "معرفناش نحدّث الصورة",
+          "Could not send the reset link.": "معرفناش نبعت لينك تغيير كلمة المرور.",
+          "Could not send.": "معرفناش نبعت.",
+          "Type your email first.": "اكتب إيميلك الأول.",
+          "Close menu": "اقفل القائمة",
+          "· Admin": "· الإدارة",
+          "Type a shop name or a dish (English or Arabic)": "اكتب اسم محل أو أكلة (بالعربي أو الإنجليزي)",
+          "Type a shop name or a dish (English or Arabic).": "اكتب اسم محل أو أكلة (بالعربي أو الإنجليزي).",
+          "Error": "خطأ",
+          "Notification": "تنبيه",
+          "Up to 50 EGP": "لحد ٥٠ جنيه",
+          "Up to 100 EGP": "لحد ١٠٠ جنيه",
+          "Up to 250 EGP": "لحد ٢٥٠ جنيه",
+          "RTL unavailable": "الاتجاه من اليمين مش متاح",
+          "Go online to receive orders. Each order goes to the nearest 3 online riders, and the first to accept takes the order.": "خليك أونلاين عشان يوصلك طلبات. كل طلب بيروح لأقرب ٣ مناديب أونلاين، وأول واحد يقبل بياخده.",
+          "Go online": "خليك أونلاين",
+          "Go offline": "اقفل الأونلاين",
+          "Online": "أونلاين",
+          "Offline": "أوفلاين",
+          "Reject": "ارفض",
+          "ID number:": "رقم البطاقة:",
+          "Delivered orders": "الطلبات المستلمة",
+          "Add money": "ضيف فلوس",
+          "Withdraw": "اسحب",
+          "Balance": "الرصيد",
+          "Your orders": "طلباتك",
+          "Rider profile": "ملف المندوب",
+          "Your documents": "مستنداتك",
+          "Approve": "موافقة",
+          "Delivered": "اتسلم",
+          "Pending approval": "مستني الموافقة",
         };
         var DISH = {
           "Air Fryer": "قلاية هوائية",
@@ -11552,6 +11625,144 @@
             /^(.+) \((\d+)\)$/,
             function (m) {
               return DISH[m[1]] ? DISH[m[1]] + " (" + m[2] + ")" : null;
+            },
+          ],
+          [
+            /^Welcome (.+)$/,
+            function (m) {
+              return "أهلاً " + m[1];
+            },
+          ],
+          [
+            /^Added (.+) to cart$/,
+            function (m) {
+              return "ضفنا " + m[1] + " للسلة";
+            },
+          ],
+          [
+            /^(\\d+) EGP$/,
+            function (m) {
+              return E(m[1]) + " جنيه";
+            },
+          ],
+          [
+            /^Balance: (\\d+) EGP$/,
+            function (m) {
+              return "الرصيد: " + E(m[1]) + " جنيه";
+            },
+          ],
+          [
+            /^Cart total: (\\d+) EGP$/,
+            function (m) {
+              return "إجمالي السلة: " + E(m[1]) + " جنيه";
+            },
+          ],
+          [
+            /^Cash on delivery: pay (\\d+) EGP$/,
+            function (m) {
+              return "الدفع عند الاستلام: ادفع " + E(m[1]) + " جنيه";
+            },
+          ],
+          [
+            /^Could not send: (.+)$/,
+            function (m) {
+              return "معرفناش نبعت: " + m[1];
+            },
+          ],
+          [
+            /^Could not place order: (.+)$/,
+            function (m) {
+              return "معرفناش نعمل الطلب: " + m[1];
+            },
+          ],
+          [
+            /^Could not accept: (.+)$/,
+            function (m) {
+              return "معرفناش نقبل: " + m[1];
+            },
+          ],
+          [
+            /^Could not update: (.+)$/,
+            function (m) {
+              return "معرفناش نحدّث: " + m[1];
+            },
+          ],
+          [
+            /^Could not update wallet: (.+)$/,
+            function (m) {
+              return "معرفناش نحدّث المحفظة: " + m[1];
+            },
+          ],
+          [
+            /^Reset link sent to (.+)$/,
+            function (m) {
+              return "بعتنا لينك تغيير كلمة المرور على " + m[1];
+            },
+          ],
+          [
+            /^Email sent to (.+)$/,
+            function (m) {
+              return "بعتنا إيميل على " + m[1];
+            },
+          ],
+          [
+            /^Permission denied while saving (.+)$/,
+            function (m) {
+              return "الإذن مرفوض وإحنا بنحفظ " + m[1];
+            },
+          ],
+          [
+            /^Prepared fresh by (.+)$/,
+            function (m) {
+              return "متحضّر طازة من " + m[1];
+            },
+          ],
+          [
+            /^Delivery price pending · App fee: (\\d+) EGP$/,
+            function (m) {
+              return "سعر التوصيل لسه متحددش · رسوم التطبيق: " + E(m[1]) + " جنيه";
+            },
+          ],
+          [
+            /^Not enough balance\\. Add (.+)$/,
+            function (m) {
+              return "الرصيد مش كفاية. ضيف " + m[1];
+            },
+          ],
+          [
+            /^· Rider: (.+)$/,
+            function (m) {
+              return "· المندوب: " + m[1];
+            },
+          ],
+          [
+            /^Could not load riders: (.+)$/,
+            function (m) {
+              return "معرفناش نحمّل المناديب: " + m[1];
+            },
+          ],
+          [
+            /^Orders still open: (\\d+)$/,
+            function (m) {
+              return "طلبات لسه مفتوحة: " + m[1];
+            },
+          ],
+          [
+            /^Delivered so far: (\\d+)$/,
+            function (m) {
+              return "اتسلم لحد دلوقتي: " + m[1];
+            },
+          ],
+          [
+            /^Your fare: (\\d+) EGP$/,
+            function (m) {
+              return "أجرتك: " + E(m[1]) + " جنيه";
+            },
+          ],
+          [
+            /^Message (.+)$/,
+            function (m) {
+              return "كلم " + m[1];
             },
           ],
         ];
