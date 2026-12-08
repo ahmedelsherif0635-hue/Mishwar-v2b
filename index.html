@@ -8037,8 +8037,78 @@
    --------------------------------------------------------------------- */
 
         var ADMIN_EMAIL = "ahmedelsherif0635@gmail.com";
-        var SHOP_PHONES =
-          {}; /* restaurant WhatsApp numbers with country code, for example 'Tabali':'201001234567' */
+        var SHOP_PHONES = {
+          "Tabali": "201000000001",
+          "Sheikh El Mandi": "201000000002",
+          "Mo'men": "201000000003",
+          "McDonald's": "201000000004",
+          "Hardee's": "201000000005",
+          "Heart Attack": "201000000006",
+          "Sobhy Kaber": "201000000007",
+          "Pizza King": "201000000008",
+          "Pizza Hut": "201000000009",
+          "Papa John's": "201000000010",
+          "Abu Tarek": "201000000011",
+          "B Laban": "201000000012",
+          "KFC": "201000000013",
+          "Cook Door": "201000000014",
+          "Spinneys": "201000000015",
+          "Metro Markets": "201000000016",
+          "Gomla Market": "201000000017",
+          "Seoudi": "201000000018",
+          "Hyper One": "201000000019",
+          "Gourmet Egypt": "201000000020",
+          "Fathalla Market": "201000000021",
+          "Kazyon": "201000000022",
+          "Awlad Ragab": "201000000023",
+          "El Ezaby": "201000000024",
+          "Roshdy": "201000000025",
+          "Seif": "201000000026",
+          "Al Dawaa": "201000000027",
+          "Misr Pharmacies": "201000000028",
+          "19011 Pharmacies": "201000000029",
+          "Flowrista": "201000000030",
+          "Bloom Flower": "201000000031",
+          "100wardeh": "201000000032",
+          "FloraDoor": "201000000033",
+          "Interflora": "201000000034",
+          "Florchet": "201000000035",
+          "Ezhir": "201000000036",
+          "Panini": "201000000037",
+          "Paul": "201000000038",
+          "Exception Patissier": "201000000039",
+          "Le Pain du Jour": "201000000040",
+          "RichBake": "201000000041",
+          "Le Pain Quotidien": "201000000042",
+          "Monginis": "201000000043",
+          "Starbucks": "201000000044",
+          "Tim Hortons": "201000000045",
+          "Gloria Jean's": "201000000046",
+          "Costa Coffee": "201000000047",
+          "Caribou": "201000000048",
+          "Espressolab": "201000000049",
+          "Cilantro": "201000000050",
+          "Dunkin": "201000000051",
+          "Caffe Nero": "201000000052",
+          "El Abd": "201000000053",
+          "Baskin Robbins": "201000000054",
+          "Gelato Mio": "201000000055",
+          "Mandarine Koueider": "201000000056",
+          "Cold Stone": "201000000057",
+          "Cinnabon": "201000000058",
+          "Krispy Kreme": "201000000059",
+          "Jumia": "201000000060",
+          "2B": "201000000061",
+          "Dream 2000": "201000000062",
+          "El Araby": "201000000063",
+          "noon": "201000000064",
+          "Tradeline": "201000000065",
+          "Fresh Electric": "201000000066",
+          "Amazon Egypt": "201000000067",
+          "B.TECH": "201000000068",
+          "Raya Shop": "201000000069",
+          "Tornado": "201000000070",
+        }; /* placeholder numbers, one per shop; swap for real ones later */
         var feeDraft = {},
           statMonth = "";
         function gt(o) {
@@ -9068,16 +9138,13 @@
               .then(function () {
                 geoTag(aid);
                 var sn0 = !inp && accOrd ? shopsOf(accOrd)[0] : "";
-                if (!sn0) {
-                  toast2(
-                    inp ? "Price sent. Waiting for the customer." : "Order accepted. Go to the shop.",
-                  );
+                if (sn0) {
+                  location.href = waLink(accOrd, sn0);
                   return;
                 }
-                toast2("تم قبول الطلب. هيفتح واتساب — اختار المحل من جهات الاتصال وابعت الرسالة.");
-                setTimeout(function () {
-                  location.href = waLink(accOrd, sn0);
-                }, 1600);
+                toast2(
+                  inp ? "Price sent. Waiting for the customer." : "Order accepted. Go to the shop.",
+                );
               })
               .catch(function () {
                 toast2("Order already taken");
