@@ -3478,6 +3478,103 @@
         cursor: zoom-in;
         vertical-align: top;
       }
+      /* v5c: rider profile card */
+      .rprof {
+        background: #fff;
+        border: 1px solid #e7f3f1;
+        border-radius: 18px;
+        box-shadow: 0 6px 18px rgba(10, 143, 134, 0.08);
+        padding: 18px 16px 10px;
+        margin: 10px 0 14px;
+        text-align: center;
+      }
+      .rprof-ava {
+        width: 104px;
+        height: 104px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #0fb5a6;
+        box-shadow: 0 4px 12px rgba(10, 143, 134, 0.25);
+        display: inline-block;
+        background: #f3f1ee;
+        vertical-align: middle;
+      }
+      .rprof-ini {
+        line-height: 98px;
+        font-size: 40px;
+        font-weight: 800;
+        color: #0a8f86;
+        text-align: center;
+      }
+      .rprof-name {
+        font-weight: 800;
+        font-size: 18px;
+        color: #06655f;
+        margin: 10px 0 6px;
+      }
+      .rprof-st {
+        display: inline-block;
+        background: #e7f7f4;
+        color: #0a8f86;
+        border-radius: 999px;
+        padding: 3px 12px;
+        font-size: 12px;
+        font-weight: 700;
+      }
+      .rprof-st.o {
+        background: #fdf1e3;
+        color: #c26a0a;
+      }
+      .rprof-pic {
+        display: block;
+        width: max-content;
+        margin: 12px auto 0;
+        padding: 8px 18px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #0fb5a6, #0a8f86);
+        color: #fff;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .rprof-id {
+        margin: 16px 0 2px;
+      }
+      .rprof-id small {
+        display: block;
+        color: #7b8b89;
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+      .rprof-id img {
+        width: 100%;
+        max-width: 340px;
+        border-radius: 14px;
+        border: 1px solid #e7f3f1;
+      }
+      .rprof-rows {
+        margin-top: 12px;
+        border-top: 1px solid #eef4f3;
+      }
+      .rprof-rows > div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 2px;
+        border-bottom: 1px solid #eef4f3;
+        font-size: 14px;
+        text-align: start;
+      }
+      .rprof-rows > div:last-child {
+        border-bottom: 0;
+      }
+      .rprof-rows span {
+        color: #7b8b89;
+      }
+      .rprof-rows b {
+        color: #123;
+        font-weight: 700;
+      }
     </style>
 
     <!-- الهيدر: اللوجو والبحث والسلة -->
@@ -8652,29 +8749,54 @@
           });
         }
 
+        var lastPriv = {};
+        function changePhoto(f) {
+          if (!f) return;
+          pic(f, 900)
+            .then(function (d) {
+              lastPriv.selfie = d;
+              return B.saveRiderDocs(lastPriv.idNumber || "", d, lastPriv.idPhoto || "");
+            })
+            .then(function () {
+              toast2("Photo updated");
+              riderProfile();
+            })
+            .catch(function () {
+              toast2("Could not update the photo");
+            });
+        }
         function riderProfile() {
           var el = $("ridProf");
           if (!el || !ME) return;
           var base = function (p) {
             p = p || {};
+            lastPriv = p;
             var nid = p.idNumber ? "**********" + String(p.idNumber).slice(-4) : "";
+            var st = ME.approved ? "Approved" : ME.rejected ? "Rejected" : "Pending";
             el.innerHTML =
-              '<div class="ordcard" style="max-width:none"><h4>My profile</h4>' +
-              (okPic(p.selfie) ? '<div><img class="rpic" src="' + p.selfie + '" loading="lazy" decoding="async"></div>' : "") +
-              "<div><span>Name</span>: " +
-              esc(ME.name || "") +
-              "</div><div><span>Phone</span>: " +
-              tel(ME.phone || "") +
+              '<div class="rprof"><div class="rprof-top">' +
+              (okPic(p.selfie)
+                ? '<img class="rprof-ava" src="' + p.selfie + '" loading="lazy" decoding="async">'
+                : '<span class="rprof-ava rprof-ini">' + esc((ME.name || "?").trim().charAt(0)) + "</span>") +
+              '<div class="rprof-name">' + esc(ME.name || "") + "</div>" +
+              '<div class="rprof-st' + (ME.approved ? "" : " o") + '">' + st + "</div>" +
+              '<label class="rprof-pic">Change photo<input type="file" accept="image/*" id="pPic" hidden></label>' +
               "</div>" +
-              (ME.vehicle ? "<div><span>Vehicle</span>: " + esc(ME.vehicle) + "</div>" : "") +
-              (nid ? "<div><span>ID number</span>: " + esc(nid) + "</div>" : "") +
-              "<div><span>Status</span>: " +
-              (ME.approved
-                ? "<span>Approved</span>"
-                : ME.rejected
-                  ? "<span>Rejected</span>"
-                  : "<span>Pending</span>") +
+              (okPic(p.idPhoto)
+                ? '<div class="rprof-id"><small>ID card</small><img src="' + p.idPhoto + '" loading="lazy" decoding="async"></div>'
+                : "") +
+              '<div class="rprof-rows">' +
+              '<div><span>Name</span><b>' + esc(ME.name || "") + "</b></div>" +
+              '<div><span>Phone</span><b>' + tel(ME.phone || "") + "</b></div>" +
+              (ME.vehicle ? '<div><span>Vehicle</span><b>' + esc(ME.vehicle) + "</b></div>" : "") +
+              (nid ? '<div><span>ID number</span><b>' + esc(nid) + "</b></div>" : "") +
+              '<div><span>Status</span><b>' + st + "</b></div>" +
               "</div></div>";
+            var pi = $("pPic");
+            if (pi)
+              pi.onchange = function () {
+                changePhoto(pi.files && pi.files[0]);
+              };
           };
           if (typeof Fire !== "undefined" && B === Fire)
             Promise.all([
@@ -9133,19 +9255,27 @@
               lastRidState.offers.filter(function (x) {
                 return x.id === aid;
               })[0];
+            var sn0 = !inp && accOrd ? shopsOf(accOrd)[0] : "";
+            var waWin = sn0 ? window.open("about:blank", "_blank") : null;
             B.accept(aid, fee)
               .then(function () {
                 geoTag(aid);
-                var sn0 = !inp && accOrd ? shopsOf(accOrd)[0] : "";
                 if (sn0) {
-                  location.href = waLink(accOrd, sn0);
+                  var link = waLink(accOrd, sn0);
+                  if (waWin && !waWin.closed) {
+                    waWin.location.href = link;
+                    return;
+                  }
+                  location.href = link;
                   return;
                 }
+                if (waWin && !waWin.closed) waWin.close();
                 toast2(
                   inp ? "Price sent. Waiting for the customer." : "Order accepted. Go to the shop.",
                 );
               })
               .catch(function () {
+                if (waWin && !waWin.closed) waWin.close();
                 toast2("Order already taken");
                 a.disabled = false;
               });
